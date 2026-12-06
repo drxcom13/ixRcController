@@ -23,7 +23,8 @@
 #include <SPI.h>
 #include <string.h>
 
-/* Register map (datasheet names) */
+/* Register map (datasheet names, not in the Doxygen output) */
+/** @cond CC1101_REGISTER_MAP */
 #define REG_IOCFG2 0x00U
 #define REG_IOCFG1 0x01U
 #define REG_IOCFG0 0x02U
@@ -87,6 +88,7 @@
 
 #define HDR_READ 0x80U
 #define HDR_BURST 0x40U
+/** @endcond */
 
 /** @brief Length byte on air: destination + source + payload */
 #define PKT_LEN_MAX (CC1101_MAX_PAYLOAD + 2U)
@@ -149,13 +151,14 @@ static const uint8_t s_config[][2] = {
     {REG_TEST0, 0x09U},
 };
 
-static cc1101_pins_t s_pins = {-1, -1, -1, -1};
-static bool s_ready = false;
-static uint8_t s_version = 0U;
-static uint8_t s_address = 1U;
-static uint8_t s_channel = CC1101_CHANNEL;
-static uint32_t s_check_ms = 0U;
-static cc1101_stats_t s_stats;
+static cc1101_pins_t s_pins = {-1, -1, -1, -1}; /**< SPI pins (cs < 0 = SPI not started yet) */
+static bool s_ready = false;                    /**< true after a successful cc1101_init() */
+static uint8_t s_version = 0U;                  /**< VERSION register read by cc1101_init() */
+static uint8_t s_address = 1U;                  /**< own address */
+static uint8_t s_channel = CC1101_CHANNEL;      /**< current channel */
+static uint32_t s_check_ms = 0U;                /**< time of the last state check in cc1101_receive() */
+static cc1101_stats_t s_stats;                  /**< packet counters */
+/** @brief SPI clock, bit order and mode of the CC1101 */
 static const SPISettings s_spi_settings(CC1101_SPI_HZ, MSBFIRST, SPI_MODE0);
 
 /** @brief Waits until the chip pulls MISO low; false on a timeout */

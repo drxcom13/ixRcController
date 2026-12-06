@@ -188,6 +188,16 @@ board with a USB-UART chip (e.g. ESP32-C3-DevKitM-1) set
 `board = esp32-c3-devkitm-1` in `platformio.ini` and remove
 `-DARDUINO_USB_CDC_ON_BOOT=1`.
 
+## Documentation
+
+The code is documented with Doxygen comments (API of each module in its
+header). To generate the HTML documentation (output `docs/html/index.html`,
+not versioned):
+
+    doxygen Doxyfile
+
+Doxygen must be installed and on PATH (e.g. `winget install DimitriVanHeesch.Doxygen`).
+
 ## Troubleshooting
 
 | Symptom                                   | Check                                             |
@@ -204,6 +214,7 @@ board with a USB-UART chip (e.g. ESP32-C3-DevKitM-1) set
 
     ixRcController/
     ├── platformio.ini          board, framework, build flags
+    ├── Doxyfile                Doxygen configuration (docs/html)
     ├── include/
     │   ├── config.h            pins, axis options, addresses, timing
     │   └── rc_protocol.h       packet format (shared with the receiver)

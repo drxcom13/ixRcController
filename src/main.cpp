@@ -23,6 +23,7 @@
 /** @brief Retry period of the radio init when the CC1101 does not answer, ms */
 #define RADIO_RETRY_MS 2000U
 
+/** @brief CC1101 SPI pins */
 static const cc1101_pins_t s_radio_pins = {PIN_CC1101_SCK, PIN_CC1101_MISO, PIN_CC1101_MOSI, PIN_CC1101_CS};
 
 static rc_control_t s_ctrl;            /**< last sent control data */
@@ -205,6 +206,7 @@ static void console_poll(void)
 
 /* ---------------------------------------------------------------- Arduino */
 
+/** @brief Arduino start: serial port, F1 button, joysticks (centre calibration), radio */
 void setup()
 {
     Serial.begin(115200);
@@ -218,6 +220,7 @@ void setup()
     Serial.println("h = help");
 }
 
+/** @brief Arduino main loop: inputs, sending, received packets, radio retry, console */
 void loop()
 {
     const uint32_t now = millis();

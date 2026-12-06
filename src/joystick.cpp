@@ -15,9 +15,13 @@
 /** @brief Samples averaged by the calibration */
 #define CALIB_SAMPLES 32
 
+/** @brief ADC pin of each axis */
 static const uint8_t s_pins[RC_AXIS_COUNT] = {PIN_J1_X, PIN_J1_Y, PIN_J2_X, PIN_J2_Y};
+/** @brief Direction of each axis (1 or -1) */
 static const int8_t s_invert[RC_AXIS_COUNT] = AXIS_INVERT;
+/** @brief Rest position of each axis, raw ADC counts */
 static uint16_t s_center[RC_AXIS_COUNT] = {ADC_MAX / 2, ADC_MAX / 2, ADC_MAX / 2, ADC_MAX / 2};
+/** @brief Last raw ADC value of each axis */
 static uint16_t s_raw[RC_AXIS_COUNT];
 
 /** @brief Averaged ADC reading of one axis */
