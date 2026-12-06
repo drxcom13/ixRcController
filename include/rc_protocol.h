@@ -21,6 +21,12 @@
 /** @brief Bit in rc_control_t::buttons: F1 pressed */
 #define RC_BTN_F1 0x01U
 
+/** @brief Bit in rc_control_t::buttons: F2 pressed */
+#define RC_BTN_F2 0x02U
+
+/** @brief Bit in rc_control_t::buttons: F3 pressed */
+#define RC_BTN_F3 0x04U
+
 /** @brief Axis indexes in rc_control_t::axis */
 enum
 {

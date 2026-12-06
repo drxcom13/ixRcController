@@ -15,6 +15,10 @@
  * | CC1101 MOSI (SI)   | 6    | SPI                                        |
  * | CC1101 CSN         | 7    | chip select, GPIO                          |
  * | F1 button          | 10   | to GND, internal pull-up, active low       |
+ * | F2 button          | 20   | to GND, internal pull-up (UART0 RX pin)    |
+ * | F3 button          | 21   | to GND, internal pull-up (UART0 TX pin)    |
+ * | OLED SDA           | 8    | I2C, SSD1306 (strapping pin, high at boot) |
+ * | OLED SCL           | 9    | I2C (strapping / BOOT pin, high at boot)   |
  *
  * GDO0 of the CC1101 is not connected - the driver polls the chip state over SPI.
  */
@@ -36,6 +40,10 @@
 
 /** @brief F1 button (to GND) */
 #define PIN_BTN_F1 10
+/** @brief F2 button (to GND) */
+#define PIN_BTN_F2 20
+/** @brief F3 button (to GND) */
+#define PIN_BTN_F3 21
 
 /** @brief CC1101 SPI clock */
 #define PIN_CC1101_SCK 4
@@ -45,6 +53,32 @@
 #define PIN_CC1101_MOSI 6
 /** @brief CC1101 CSN */
 #define PIN_CC1101_CS 7
+
+/** @brief OLED I2C data */
+#define PIN_OLED_SDA 8
+/** @brief OLED I2C clock */
+#define PIN_OLED_SCL 9
+
+/* ---------------------------------------------------------------- OLED */
+
+/** @brief OLED width in pixels: 128 (128x64, 128x32) or 72 (72x40) */
+#ifndef OLED_WIDTH
+#define OLED_WIDTH 128
+#endif
+
+/** @brief OLED height in pixels: 64, 32 or 40 */
+#ifndef OLED_HEIGHT
+#define OLED_HEIGHT 64
+#endif
+
+/** @brief OLED 7-bit I2C address (0x3C on most modules, 0x3D with the address jumper) */
+#define OLED_I2C_ADDR 0x3CU
+
+/** @brief I2C clock for the OLED, Hz (a full 128x64 frame takes about 25 ms at 400 kHz) */
+#define OLED_I2C_HZ 400000UL
+
+/** @brief Screen refresh period, ms */
+#define OLED_REFRESH_MS 100U
 
 /* ---------------------------------------------------------------- joysticks */
 
@@ -88,6 +122,16 @@
  * moves, ms. The receiver can use a missing keep-alive as "link lost".
  */
 #define RC_KEEPALIVE_MS 250U
+
+/**
+ * @brief Link check: the controller pings the receiver this often, ms
+ * (the receiver answers PONG). Shows link state and RSSI on the OLED.
+ * 0 = off.
+ */
+#define RC_LINK_CHECK_MS 1000U
+
+/** @brief Link is shown as lost when no PONG came for this long, ms */
+#define RC_LINK_TIMEOUT_MS 2500U
 
 /** @brief Inputs are read this often, ms */
 #define RC_INPUT_PERIOD_MS 10U

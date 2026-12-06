@@ -3,7 +3,7 @@
 # Options that are not listed keep the Doxygen defaults.
 
 PROJECT_NAME           = "ixRcController"
-PROJECT_NUMBER         = 0.2
+PROJECT_NUMBER         = 0.3
 PROJECT_BRIEF          = "ESP32-C3 RC transmitter: two joysticks, F1 button, CC1101 433 MHz radio"
 OUTPUT_DIRECTORY       = docs
 
