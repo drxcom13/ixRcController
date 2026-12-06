@@ -57,6 +57,12 @@
 /** @brief Change of an axis (output units) that counts as movement and triggers a packet */
 #define AXIS_CHANGE_MIN 8
 
+/**
+ * @brief ADC margin at both ends, raw counts: the ADC does not reach exactly
+ * 0 / 4095, so values this close to an end already give -AXIS_MAX / +AXIS_MAX.
+ */
+#define AXIS_END_MARGIN 80
+
 /** @brief ADC samples averaged per reading */
 #define AXIS_OVERSAMPLE 4
 
@@ -64,7 +70,7 @@
  * @brief Axis direction: 1 = as wired, -1 = inverted.
  * Order: J1 X, J1 Y, J2 X, J2 Y.
  */
-#define AXIS_INVERT {1, 1, 1, 1}
+#define AXIS_INVERT {-1, 1, 1, -1}
 
 /* ---------------------------------------------------------------- radio */
 

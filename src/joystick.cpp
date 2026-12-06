@@ -64,7 +64,16 @@ static int16_t scale(uint8_t index, uint16_t raw)
 {
     const int32_t c = s_center[index];
     const int32_t d = (int32_t)raw - c;
-    int32_t v = (d >= 0) ? ((d * AXIS_MAX) / (ADC_MAX - c)) : ((d * AXIS_MAX) / c);
+    int32_t v = (d >= 0) ? ((d * AXIS_MAX) / (ADC_MAX - AXIS_END_MARGIN - c))
+                         : ((d * AXIS_MAX) / (c - AXIS_END_MARGIN));
+    if (v > AXIS_MAX)
+    {
+        v = AXIS_MAX;
+    }
+    else if (v < -AXIS_MAX)
+    {
+        v = -AXIS_MAX;
+    }
 
     /* Dead zone: 0 inside, then rescale so the output still reaches AXIS_MAX. */
     const int32_t mag = (v >= 0) ? v : -v;
